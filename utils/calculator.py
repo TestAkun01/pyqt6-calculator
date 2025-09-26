@@ -40,9 +40,10 @@ class Calculator:
                 cleaned_expression = re.sub(r'\b0+(\d+)', r'\1', self._expression)
                 self._expression = str(eval(cleaned_expression))
                 self._operator = None
-            except Exception as e:
-                if e.args[0] == "division by zero":
-                    self._expression = "Cannot divide by zero"
+            except ZeroDivisionError:
+                self._expression = "Cannot divide by zero"
+                self._operator = None
+            except Exception:
                 self._expression = "Error"
                 self._operator = None
 

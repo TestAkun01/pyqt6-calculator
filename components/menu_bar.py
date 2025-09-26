@@ -1,4 +1,3 @@
-from typing import Callable
 from PyQt6.QtWidgets import QMainWindow, QMenuBar
 from PyQt6.QtGui import QAction
 from utils.calculator import Calculator
@@ -6,16 +5,16 @@ from utils.calculator import Calculator
 class MenuBar(QMainWindow):
     def __init__(self, calculator: Calculator):
         super().__init__()
-        self._calculator = calculator
-        self._menu_bar = QMenuBar(self)
-        self._setup_menu()
+        self.__calculator = calculator
+        self.__menu_bar = QMenuBar(self)
+        self.__setup_menu()
 
     @property
     def menu_bar(self) -> QMenuBar:
-        return self._menu_bar
+        return self.__menu_bar
 
-    def _setup_menu(self) -> None:
-        operations_menu = self._menu_bar.addMenu("Operations")
+    def __setup_menu(self) -> None:
+        operations_menu = self.__menu_bar.addMenu("Operations")
 
         operations = [
             ("Add (+)", "+"),
@@ -26,5 +25,6 @@ class MenuBar(QMainWindow):
 
         for name, operator in operations:
             action = QAction(name, self)
-            action.triggered.connect(lambda: self._calculator.append_operator(operator))
+            action.triggered.connect(lambda _, op=operator: self.__calculator.append_operator(op))
+
             operations_menu.addAction(action)
